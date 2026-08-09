@@ -1,0 +1,27 @@
+# Runs on `git commit`. Install once with: pre-commit install
+repos:
+  # Python (apps/api) — official ruff hooks, own pinned ruff, no venv needed
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.2
+    hooks:
+      - id: ruff-check # linter
+        args: [--fix]
+      - id: ruff-format # formatter
+
+  # Web (apps/web) — uses the eslint/prettier already in node_modules.
+  # ponytail: runs on the whole web app, not just staged files — avoids
+  # pnpm's cwd/path juggling. Split to staged-only files if it gets slow.
+  - repo: local
+    hooks:
+      - id: eslint-web
+        name: eslint (web)
+        entry: pnpm --filter web run lint:fix
+        language: system
+        files: ^apps/web/.*\.(ts|tsx)$
+        pass_filenames: false
+      - id: prettier-web
+        name: prettier (web)
+        entry: pnpm --filter web exec prettier --write .
+        language: system
+        files: ^apps/web/
+        pass_filenames: false

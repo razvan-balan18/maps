@@ -1,0 +1,13 @@
+{
+  "name": "maps",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,green \"pnpm --filter web dev\" \"pnpm dev:api\"",
+    "dev:api": "uv run --directory apps/api uvicorn api.main:app --reload --port 8000",
+    "gen:api": "openapi-typescript http://localhost:8000/openapi.json -o packages/api-client/src/schema.d.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "openapi-typescript": "^7.0.0"
+  }
+}
